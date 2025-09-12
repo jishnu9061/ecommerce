@@ -18,7 +18,11 @@ Route::middleware('auth')->group(function () {
     Route::get('users/export', [UserController::class, 'exportUser'])->name('export.users');
     Route::resource('products', ProductController::class);
     Route::resource('users', UserController::class);
+    
+    // Order
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+
+    // Cart
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
     Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
     Route::put('/cart/update/{product}', [CartController::class, 'update'])->name('cart.update');
