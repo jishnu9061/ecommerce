@@ -9,7 +9,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
+use App\Constants\AppConstants;
 
 use App\Services\ProductService;
 
@@ -19,6 +19,7 @@ use App\Http\Requests\ProductUpdateRequest;
 use App\Traits\RedirectTrait;
 
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class ProductController extends Controller
 {
@@ -41,7 +42,7 @@ class ProductController extends Controller
     public function index()
     {
         $products = $this->productService->listProducts();
-        return view('products.index', compact('products'));
+        return $this->responseView(AppConstants::PRODUCT_HOME_ROUTE, compact('products'));
     }
 
     /**
@@ -49,7 +50,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('products.create');
+        return $this->responseView(AppConstants::PRODUCT_CREATE_ROUTE);
     }
 
     /**
@@ -75,7 +76,7 @@ class ProductController extends Controller
     public function edit(string $id)
     {
         $product = $this->productService->getProductById($id);
-        return view('products.edit', compact('product'));
+        return $this->responseView(AppConstants::PRODUCT_EDIT_ROUTE, compact('product'));
     }
 
     /**

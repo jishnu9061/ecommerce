@@ -18,6 +18,17 @@
                 Home
             </a>
         </li>
+        @hasrole('Admin')
+            <li>
+                <a href="{{ route('users.index') }}"
+                    class="nav-link {{ request()->routeIs('users.*') ? 'active' : 'text-white' }}">
+                    <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+                        <use xlink:href="#people-circle"></use>
+                    </svg>
+                    Users
+                </a>
+            </li>
+        @endhasrole
         <li>
             <a href="{{ route('products.index') }}"
                 class="nav-link {{ request()->routeIs('products.*') ? 'active' : 'text-white' }}">
@@ -27,20 +38,24 @@
                 Products
             </a>
         </li>
+        @hasrole('User')
+            <li>
+                <a href="{{ route('cart.index') }}"
+                    class="nav-link {{ request()->routeIs('cart.*') ? 'active' : 'text-white' }}">
+                    <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
+                        <use xlink:href="#table"></use>
+                    </svg>
+                    Cart
+                </a>
+            </li>
+        @endhasrole
         <li>
-            <a href="#" class="nav-link text-white">
+            <a href="{{ route('orders.index') }}"
+                class="nav-link {{ request()->routeIs('orders.*') ? 'active' : 'text-white' }}">
                 <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
                     <use xlink:href="#table"></use>
                 </svg>
                 Orders
-            </a>
-        </li>
-        <li>
-            <a href="#" class="nav-link text-white">
-                <svg class="bi pe-none me-2" width="16" height="16" aria-hidden="true">
-                    <use xlink:href="#people-circle"></use>
-                </svg>
-                Users
             </a>
         </li>
     </ul>

@@ -10,15 +10,22 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+
+use App\Constants\AppConstants;
+
+use App\Traits\RedirectTrait;
+
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+    use RedirectTrait;
+
     /**
      * @return [type]
      */
     public function index()
     {
-        return redirect()->route('login');
+        $this->responseRedirect(AppConstants::LOGIN_ROUTE, '', 'Success');
     }
 }

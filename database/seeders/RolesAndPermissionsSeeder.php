@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
@@ -10,20 +11,24 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     public function run(): void
     {
-        // Clear cached permissions
-        app()[\Spatie\Permission\PermissionRegistrar::class]->forgetCachedPermissions();
+        // Roles
+        $adminRole = Role::firstOrCreate(['name' => 'admin']);
+        $userRole  = Role::firstOrCreate(['name' => 'user']);
 
-        // Create roles
-        $adminRole = Role::firstOrCreate(['name' => 'Admin']);
-        $userRole = Role::firstOrCreate(['name' => 'User']);
+        // Permissions
+        $manageProducts = Permission::firstOrCreate(['name' => 'manage products']);
+        $manageOrders   = Permission::firstOrCreate(['name' => 'manage orders']);
+        $viewOrders     = Permission::firstOrCreate(['name' => 'view orders']);
 
-        // Create permissions
-        $permissions = ['manage products', 'manage orders', 'view dashboard'];
-        foreach ($permissions as $permission) {
-            Permission::firstOrCreate(['name' => $permission]);
-        }
+        // Assign permissions to roles
+        $adminRole->givePermissionTo([$manageProducts, $manageOrders, $viewOrders]);
+        $userRole->givePermissionTo([$viewOrders]);
 
-        // Assign all permissions to admin
-        $adminRole->syncPermissions($permissions);
+        // Assign roles to users
+        $adminUser = User::where('email', 'admin@example.com')->first();
+        $adminUser?->assignRole($adminRole);
+
+        $regularUser = User::where('email', 'user@example.com')->first();
+        $regularUser?->assignRole($userRole);
     }
 }

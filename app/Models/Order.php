@@ -19,6 +19,10 @@ class Order extends Model
         'ordered_at',
     ];
 
+    protected $casts = [
+        'ordered_at' => 'datetime',
+    ];
+
     // Relationships
     public function user()
     {
